@@ -19,9 +19,9 @@ export default function BettingPanel({
     <div className="flex flex-col gap-6 p-6 bg-gray-950 rounded-lg border-2 border-purple-500">
       {/* Header */}
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-purple-400 mb-2">🎰 Choose Your Horse</h2>
+        <h2 className="text-3xl font-bold text-purple-400 mb-2">� Choose Your Horse</h2>
         <div className="text-sm text-gray-400">
-          <p>Select a horse to bet on</p>
+          <p>Click on a horse to select it</p>
         </div>
       </div>
 
@@ -66,7 +66,7 @@ export default function BettingPanel({
 
                 {isSelected && (
                   <span className="text-xs bg-green-600 text-white px-3 py-1 rounded font-bold">
-                    YOUR BET
+                    YOUR PICK
                   </span>
                 )}
               </div>

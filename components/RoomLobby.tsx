@@ -87,7 +87,7 @@ export default function RoomLobby({
 
                 <div className="mb-4">
                   <p className="text-xs text-gray-500 mb-2">
-                    {playersOnHorse.length} {playersOnHorse.length === 1 ? 'player' : 'players'} betting on this horse:
+                    {playersOnHorse.length} {playersOnHorse.length === 1 ? 'player' : 'players'} picked this horse:
                   </p>
                   {playersOnHorse.length > 0 && (
                     <div className="flex flex-wrap gap-1">
@@ -144,7 +144,7 @@ export default function RoomLobby({
                   </p>
                   <p className="text-xs text-gray-400">
                     {player.horseIndex !== null
-                      ? `Betting on ${getColorName(HORSE_COLORS[player.horseIndex])} Horse`
+                      ? `Picked ${getColorName(HORSE_COLORS[player.horseIndex])} Horse`
                       : 'Choosing horse...'}
                   </p>
                 </div>

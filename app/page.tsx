@@ -459,8 +459,8 @@ export default function Home() {
       <header className="border-b border-green-500/30 bg-black/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-3 flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-black text-green-400">SPAM RACER 3000</h1>
-            <p className="text-xs text-gray-400">Multiplayer Elimination Edition</p>
+            <h1 className="text-2xl font-black text-green-400">HORSE RACE</h1>
+            <p className="text-xs text-gray-400">Multiplayer AI Edition</p>
           </div>
 
           <div className="flex items-center gap-4">

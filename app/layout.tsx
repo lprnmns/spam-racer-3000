@@ -6,8 +6,8 @@ import { Providers } from './providers';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Spam Racer 3000',
-  description: 'Real-time Web3 racing game on Monad Testnet - Bet, spam, and win!',
+  title: 'Horse Race',
+  description: 'Real-time multiplayer horse racing game - Chat with AI horses and win!',
 };
 
 export default function RootLayout({
