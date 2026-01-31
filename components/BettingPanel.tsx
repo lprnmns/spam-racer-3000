@@ -29,12 +29,9 @@ export default function BettingPanel({
     <div className="flex flex-col gap-6 p-6 bg-gray-950 rounded-lg border-2 border-purple-500">
       {/* Header */}
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-purple-400 mb-2">🎰 Place Your Bet</h2>
+        <h2 className="text-3xl font-bold text-purple-400 mb-2">🎰 Choose Your Horse</h2>
         <div className="text-sm text-gray-400">
-          <p>Entry Fee: <span className="text-white font-bold">5 MON</span></p>
-          <p className="mt-1">
-            Total Pot: <span className="text-yellow-400 font-bold">{formatMON(totalPot)} MON</span>
-          </p>
+          <p>Select a horse to bet on</p>
         </div>
       </div>
 
@@ -94,7 +91,7 @@ export default function BettingPanel({
               {/* Bet Info */}
               <div className="flex items-center justify-between">
                 <div className="text-sm text-gray-400">
-                  {betCount} {betCount === 1 ? 'bet' : 'bets'} placed
+                  {betCount} {betCount === 1 ? 'player' : 'players'} selected
                 </div>
 
                 <button
@@ -108,7 +105,7 @@ export default function BettingPanel({
                       : `${bgColorClass} text-white hover:opacity-80 shadow-lg`
                   }`}
                 >
-                  {isSelected ? 'Selected ✓' : selectedHorseIndex !== null ? 'Bet Placed' : 'Bet 5 MON'}
+                  {isSelected ? 'Selected ✓' : selectedHorseIndex !== null ? 'Selected' : 'Select'}
                 </button>
               </div>
             </div>
@@ -119,13 +116,13 @@ export default function BettingPanel({
       {/* Info */}
       {!isConnected && (
         <div className="text-center text-sm text-yellow-400 bg-yellow-400/10 p-3 rounded-lg border border-yellow-600">
-          ⚠️ Connect your wallet to place a bet!
+          ⚠️ Connect your wallet to play!
         </div>
       )}
 
       {selectedHorseIndex !== null && (
         <div className="text-center text-sm text-green-400 bg-green-400/10 p-3 rounded-lg border border-green-600">
-          ✅ Bet placed! Wait for the race to start, then chat with horses to influence the race! 💬
+          ✅ Horse selected! Wait for the race to start, then chat with horses to influence the race! 💬
         </div>
       )}
     </div>

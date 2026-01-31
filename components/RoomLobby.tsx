@@ -114,7 +114,7 @@ export default function RoomLobby({
                       : `bg-${color === 'red' ? 'horseRed' : color === 'blue' ? 'horseBlue' : 'horseYellow'} hover:opacity-80 text-white`
                   }`}
                 >
-                  {selecting ? 'Placing Bet...' : isSelected ? 'Selected ✓' : 'Select This Horse (5 MON)'}
+                  {selecting ? 'Selecting...' : isSelected ? 'Selected ✓' : 'Select This Horse'}
                 </button>
               </div>
             );

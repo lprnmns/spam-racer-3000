@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { useAccount, useWriteContract, useWaitForTransactionReceipt, usePublicClient } from 'wagmi';
-import { parseEther } from 'viem';
+import { useAccount } from 'wagmi';
 import RaceTrack from '@/components/RaceTrack';
 import ChatBox, { ChatMessage } from '@/components/ChatBox';
 import NicknameModal from '@/components/NicknameModal';
@@ -22,9 +21,6 @@ import {
 } from '@/lib/gameEngine';
 import { getArchetypeById } from '@/lib/archetypes';
 import { Room } from '@/lib/roomStore';
-import { SPAM_RACER_ABI } from '@/lib/contractABI';
-
-const CONTRACT_ADDRESS = (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || '0x0') as `0x${string}`;
 
 type GamePhase = 'rooms' | 'lobby' | 'racing' | 'finished';
 
@@ -39,10 +35,6 @@ interface RoomListItem {
 
 export default function Home() {
   const { address, isConnected } = useAccount();
-  const publicClient = usePublicClient();
-
-  // Contract interactions
-  const { writeContractAsync, isPending } = useWriteContract();
 
   // State
   const [nickname, setNickname] = useState<string | null>(null);
