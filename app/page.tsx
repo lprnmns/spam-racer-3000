@@ -1,8 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { useAccount } from 'wagmi';
 import RaceTrack from '@/components/RaceTrack';
 import ChatBox, { ChatMessage } from '@/components/ChatBox';
 import NicknameModal from '@/components/NicknameModal';
@@ -33,8 +31,20 @@ interface RoomListItem {
   players: { nickname: string; horseIndex: number | null }[];
 }
 
+// Generate a random wallet-like address for the session
+function generateSessionAddress(): string {
+  const chars = '0123456789abcdef';
+  let address = '0x';
+  for (let i = 0; i < 40; i++) {
+    address += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return address;
+}
+
 export default function Home() {
-  const { address, isConnected } = useAccount();
+  // Simulated wallet - no blockchain interaction
+  const [address, setAddress] = useState<string | null>(null);
+  const [isConnected, setIsConnected] = useState(false);
 
   // State
   const [nickname, setNickname] = useState<string | null>(null);
@@ -63,17 +73,26 @@ export default function Home() {
   const gameLoopRef = useRef<NodeJS.Timeout | null>(null);
   const lastUpdateRef = useRef<number>(Date.now());
 
-  // Load nickname from localStorage
+  // Auto-connect on mount - generate session address
   useEffect(() => {
-    if (isConnected && address) {
-      const storedNickname = localStorage.getItem(`nickname-${address}`);
+    const storedAddress = localStorage.getItem('sessionAddress');
+    if (storedAddress) {
+      setAddress(storedAddress);
+      setIsConnected(true);
+      const storedNickname = localStorage.getItem(`nickname-${storedAddress}`);
       if (storedNickname) {
         setNickname(storedNickname);
       } else {
         setShowNicknameModal(true);
       }
+    } else {
+      const newAddress = generateSessionAddress();
+      localStorage.setItem('sessionAddress', newAddress);
+      setAddress(newAddress);
+      setIsConnected(true);
+      setShowNicknameModal(true);
     }
-  }, [isConnected, address]);
+  }, []);
 
   // Fetch rooms list
   const fetchRooms = useCallback(async () => {
@@ -451,7 +470,11 @@ export default function Home() {
                 <span className="text-green-400 font-bold">{nickname}</span>
               </div>
             )}
-            <ConnectButton />
+            {isConnected && address && (
+              <div className="px-3 py-2 bg-green-600 rounded-lg text-sm font-bold text-white">
+                🎮 Connected
+              </div>
+            )}
           </div>
         </div>
       </header>

@@ -1,13 +1,11 @@
 'use client';
 
 import { HORSE_COLORS, getColorClass, getColorName, HorseColor } from '@/lib/gameEngine';
-import { useAccount } from 'wagmi';
 
 interface BettingPanelProps {
   onBet: (horseIndex: number) => Promise<void>;
   selectedHorseIndex: number | null;
   disabled?: boolean;
-  totalPot: bigint;
   horseBetCounts: [number, number, number];
 }
 
@@ -15,16 +13,8 @@ export default function BettingPanel({
   onBet,
   selectedHorseIndex,
   disabled,
-  totalPot,
   horseBetCounts,
 }: BettingPanelProps) {
-  const { isConnected } = useAccount();
-
-  const formatMON = (wei: bigint) => {
-    const mon = Number(wei) / 1e18;
-    return mon.toFixed(2);
-  };
-
   return (
     <div className="flex flex-col gap-6 p-6 bg-gray-950 rounded-lg border-2 border-purple-500">
       {/* Header */}
@@ -96,11 +86,11 @@ export default function BettingPanel({
 
                 <button
                   onClick={() => onBet(index)}
-                  disabled={disabled || !isConnected || selectedHorseIndex !== null}
+                  disabled={disabled || selectedHorseIndex !== null}
                   className={`px-5 py-2 rounded-lg font-bold text-sm transition-all ${
                     isSelected
                       ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                      : disabled || !isConnected || selectedHorseIndex !== null
+                      : disabled || selectedHorseIndex !== null
                       ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
                       : `${bgColorClass} text-white hover:opacity-80 shadow-lg`
                   }`}
@@ -112,13 +102,6 @@ export default function BettingPanel({
           );
         })}
       </div>
-
-      {/* Info */}
-      {!isConnected && (
-        <div className="text-center text-sm text-yellow-400 bg-yellow-400/10 p-3 rounded-lg border border-yellow-600">
-          ⚠️ Connect your wallet to play!
-        </div>
-      )}
 
       {selectedHorseIndex !== null && (
         <div className="text-center text-sm text-green-400 bg-green-400/10 p-3 rounded-lg border border-green-600">
